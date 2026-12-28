@@ -4,10 +4,12 @@ Nutrition data for packaged foods, by country. One file per country, for offline
 
 | File | Country | Products | Version |
 |---|---|---:|---|
+| gb-2026-12.db.gz | United Kingdom | 131,686 | 2026-12 |
 | us-2026-12.db.gz | United States | 769,985 | 2026-12 |
 
 - Format: SQLite database, gzip compressed. The `info` table describes the columns. `packs.json` lists the files with SHA-256 checksums.
-- Only products with calories, protein, fat and carbohydrates are included. Products with impossible numbers, invalid barcodes or in-store barcodes are left out. When both sources have the same barcode, USDA is used if its numbers pass the checks.
+- Only products with calories, protein, fat and carbohydrates are included. Products with impossible numbers, invalid barcodes or in-store barcodes are left out. The United States pack uses both sources below; the other packs use Open Food Facts only. When both sources have the same barcode, USDA is used if its numbers pass the checks.
+- Carbohydrates follow the label of each country: they include fiber in the United States, and exclude it in the United Kingdom.
 - Numbers may be wrong or out of date. Always check the label.
 
 ## License
